@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+
+		<meta property="og:title" content="Collector" />
+		<meta property="og:description" content="App de recolectores, complemento de Banker" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="./assets/opengraph/opengraph.png" />
+
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Collector" />
+		<meta name="theme-color" content="#0d0d0d" />
+		<meta
+			name="apple-mobile-web-app-status-bar-style"
+			content="black-translucent"
+		/>
+		<link rel="icon" type="image/png" href="./assets/opengraph/icon-192.png" />
+		<link rel="apple-touch-icon" href="./assets/opengraph/icon-192.png" />
+
+		<link rel="stylesheet" href="./css/style.css" />
+		<link rel="manifest" href="./manifest.json" />
+		<title>Collector</title>
+	</head>
+	<body>
+		<nav class="nav">
+			<div class="brand">
+				<img class="brand-logo" src="./assets/opengraph/icon-192.png" alt="" />
+				<span class="brand-name">Collector</span>
+			</div>
+			<button class="nav-item active" data-action="view" data-view="list">
+				<span class="icon icon-receipt"></span>
+				<span class="nav-label">Lista</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="prizes">
+				<span class="icon icon-trophy"></span>
+				<span class="nav-label">Premios</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="settings">
+				<span class="icon icon-gear-six"></span>
+				<span class="nav-label">Ajustes</span>
+			</button>
+			<button class="btn btn-primary nav-cta" data-action="new-client">
+				Nuevo cliente
+			</button>
+		</nav>
+
+		<div class="app-shell">
+			<header class="top-bar">
+				<h1 class="view-title" data-bind="title">Lista</h1>
+				<span class="chip chip-offline" data-bind="offline" hidden>Sin conexión</span>
+			</header>
+
+			<main class="app-container">
+				<div class="draw-picker" data-bind="picker">
+					<div class="day-nav">
+						<button class="icon-btn" data-action="day-prev" aria-label="Día anterior">
+							<span class="icon icon-caret-left"></span>
+						</button>
+						<span class="day-label" data-bind="day-label">Hoy</span>
+						<button class="icon-btn" data-action="day-next" aria-label="Día siguiente">
+							<span class="icon icon-caret-right"></span>
+						</button>
+					</div>
+					<div class="segmented">
+						<button class="segment" data-action="slot" data-slot="midday">
+							<span class="icon icon-sun"></span>
+							Mediodía
+						</button>
+						<button class="segment" data-action="slot" data-slot="evening">
+							<span class="icon icon-moon"></span>
+							Noche
+						</button>
+					</div>
+				</div>
+
+				<section class="view active" data-view-id="list">
+					<div class="stats">
+						<div class="stat-card reveal">
+							<span class="stat-label">Fijos</span>
+							<strong class="stat-value" data-bind="total-fixed">$0</strong>
+						</div>
+						<div class="stat-card reveal">
+							<span class="stat-label">Corridos</span>
+							<strong class="stat-value" data-bind="total-running">$0</strong>
+						</div>
+						<div class="stat-card stat-total reveal">
+							<span class="stat-label">Total recolectado</span>
+							<strong class="stat-value" data-bind="total-all">$0</strong>
+						</div>
+					</div>
+
+					<div class="sync-card reveal" data-bind="sync-card">
+						<div class="sync-info">
+							<span class="icon" data-bind="sync-icon"></span>
+							<div class="sync-text">
+								<strong data-bind="sync-title"></strong>
+								<span data-bind="sync-detail"></span>
+							</div>
+						</div>
+						<button class="btn btn-small" data-action="send" data-bind="send-button">
+							Enviar ahora
+						</button>
+					</div>
+
+					<button class="btn btn-primary btn-block add-client" data-action="new-client" data-bind="add-client">
+						<span class="icon icon-plus"></span>
+						Nuevo cliente
+					</button>
+
+					<div class="section-head">
+						<h2>Clientes</h2>
+						<span class="section-count" data-bind="client-count">0</span>
+					</div>
+					<div class="client-list" data-bind="client-list"></div>
+				</section>
+
+				<section class="view" data-view-id="prizes">
+					<div data-bind="prizes"></div>
+				</section>
+
+				<section class="view" data-view-id="settings">
+					<div class="card">
+						<h3 class="card-title">Recolector</h3>
+						<p class="card-help" data-bind="name-help"></p>
+						<input
+							class="form-input"
+							type="text"
+							maxlength="40"
+							autocomplete="off"
+							placeholder="Tu nombre"
+							data-bind="name-input"
+						/>
+					</div>
+
+					<div class="card">
+						<h3 class="card-title">Banquero</h3>
+						<div class="link-section" data-bind="link-section"></div>
+					</div>
+
+					<div class="card" data-bind="payouts-card" hidden>
+						<h3 class="card-title">Pagos del banquero</h3>
+						<p class="card-help">Lo que paga el banquero por cada peso jugado.</p>
+						<div class="payout-grid">
+							<div class="payout-item">
+								<span class="stat-label">Fijo</span>
+								<strong data-bind="payout-fixed"></strong>
+							</div>
+							<div class="payout-item">
+								<span class="stat-label">Corrido</span>
+								<strong data-bind="payout-running"></strong>
+							</div>
+						</div>
+					</div>
+
+					<div class="card">
+						<h3 class="card-title">Datos de este dispositivo</h3>
+						<p class="card-help">
+							Borra las listas guardadas aquí. Lo que ya enviaste sigue en poder del banquero.
+						</p>
+						<button class="btn btn-danger" data-action="clear-data">Borrar datos</button>
+					</div>
+
+					<p class="app-version" data-bind="version"></p>
+				</section>
+			</main>
+		</div>
+
+		<div class="modal" data-modal="client">
+			<div class="modal-sheet">
+				<div class="modal-head">
+					<h2 data-bind="client-modal-title">Nuevo cliente</h2>
+					<button class="icon-btn" data-action="close-modal" aria-label="Cerrar">
+						<span class="icon icon-x"></span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<label class="form-label" for="client-name">Cliente</label>
+					<input
+						class="form-input"
+						id="client-name"
+						type="text"
+						maxlength="60"
+						autocomplete="off"
+						placeholder="Nombre del cliente"
+					/>
+
+					<div class="bet-block">
+						<h3 class="form-label">Fijos</h3>
+						<div class="bet-rows" data-rows="fixed"></div>
+						<button class="btn btn-ghost btn-block" data-action="add-row" data-kind="fixed">
+							<span class="icon icon-plus"></span>
+							Agregar fijo
+						</button>
+					</div>
+
+					<div class="bet-block">
+						<h3 class="form-label">Corridos</h3>
+						<div class="bet-rows" data-rows="running"></div>
+						<button class="btn btn-ghost btn-block" data-action="add-row" data-kind="running">
+							<span class="icon icon-plus"></span>
+							Agregar corrido
+						</button>
+					</div>
+				</div>
+				<div class="modal-foot">
+					<button class="btn btn-primary btn-block" data-action="save-client">Guardar</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="modal modal-dialog" data-modal="ui">
+			<div class="modal-sheet">
+				<div class="modal-body">
+					<p class="ui-message" data-bind="ui-message"></p>
+				</div>
+				<div class="modal-foot ui-actions" data-bind="ui-actions"></div>
+			</div>
+		</div>
+
+		<div class="toast-container" data-bind="toasts"></div>
+
+		<script src="./js/main.js"></script>
+	</body>
+</html>
