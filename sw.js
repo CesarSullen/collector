@@ -1,9 +1,10 @@
-const CACHE_NAME = "collector-v1.0.0";
+const CACHE_NAME = "collector-v2.0.0";
 const STATIC_ASSETS = [
 	"./",
 	"./index.html",
 	"./css/style.css",
 	"./js/main.js",
+	"./js/push.js",
 	"./manifest.json",
 	"./assets/opengraph/icon-192.png",
 	"./assets/opengraph/icon-512-maskable.png",
@@ -76,5 +77,37 @@ self.addEventListener("fetch", (event) => {
 				return Response.error();
 			});
 		}),
+	);
+});
+
+// Web push: the server sends the premium notice and the app only shows it
+self.addEventListener("push", (event) => {
+	let data = {};
+	try {
+		data = event.data?.json() ?? {};
+	} catch {
+		data = {};
+	}
+
+	event.waitUntil(
+		self.registration.showNotification(data.title || "Collector", {
+			body: data.body,
+			tag: data.tag,
+			renotify: Boolean(data.tag),
+			icon: "./assets/opengraph/icon-192.png",
+			badge: "./assets/opengraph/icon-192.png",
+		}),
+	);
+});
+
+self.addEventListener("notificationclick", (event) => {
+	event.notification.close();
+
+	event.waitUntil(
+		(async () => {
+			const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+			if (windows.length > 0) await windows[0].focus();
+			else await clients.openWindow(self.registration.scope);
+		})(),
 	);
 });

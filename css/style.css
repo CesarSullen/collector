@@ -74,6 +74,8 @@ img {
 	--alert: #ff5a5a;
 	--ok: #4cd68a;
 	--radius: 20px;
+	--nav-height: 58px;
+	--nav-total: calc(var(--nav-height) + 16px);
 }
 
 html {
@@ -175,8 +177,8 @@ input {
 	z-index: 10;
 	display: flex;
 	justify-content: space-around;
-	align-items: stretch;
-	height: 64px;
+	align-items: flex-start;
+	height: var(--nav-total);
 	background-color: var(--bar);
 	border-top: 1px solid var(--border);
 }
@@ -225,6 +227,7 @@ input {
 
 .nav-item {
 	flex: 1;
+	height: var(--nav-height);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -236,6 +239,7 @@ input {
 @media (min-width: 768px) {
 	.nav-item {
 		flex: none;
+		height: auto;
 		flex-direction: row;
 		justify-content: flex-start;
 		gap: 1rem;
@@ -689,6 +693,22 @@ input {
 	border-color: hsla(0, 100%, 68%, 0.6);
 }
 
+.toast-warning {
+	border-color: hsla(45, 100%, 50%, 0.6);
+}
+
+/* SPIN */
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.sync-card.is-sending .icon,
+.empty-state .icon-arrows-clockwise {
+	animation: spin 0.9s linear infinite;
+}
+
 /* REVEAL */
 .reveal {
 	opacity: 0;
@@ -1003,6 +1023,63 @@ input {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
+}
+
+/* LOCK */
+.lock {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100dvh;
+	padding: 1.5rem 0;
+}
+
+.lock-card {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+	max-width: 420px;
+	padding: 1.5rem;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 28px;
+}
+
+.lock-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.lock-brand h1 {
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+
+.lock-logo {
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+}
+
+.lock-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+
+.lock-note {
+	font-size: 0.95rem;
+	line-height: 1.4;
+	color: var(--muted);
+}
+
+.premium-ending-note {
+	padding: 0.8rem 1rem;
+	border: 1px solid var(--accent);
+	border-radius: 12px;
+	text-align: center;
 }
 
 /* ICON FILES */

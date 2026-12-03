@@ -28,7 +28,39 @@
 		<title>Collector</title>
 	</head>
 	<body>
-		<nav class="nav">
+		<section class="lock" data-bind="lock" hidden>
+			<div class="lock-card">
+				<div class="lock-brand">
+					<img class="lock-logo" src="./assets/opengraph/icon-192.png" alt="" />
+					<h1>Collector</h1>
+				</div>
+
+				<div class="lock-form" data-bind="lock-link">
+					<p class="lock-note">Pídele a tu banquero su código de vinculación para usar Collector.</p>
+					<div class="form-group">
+						<label class="form-label" for="lock-name">Tu nombre</label>
+						<input class="form-input" id="lock-name" data-bind="lock-name" type="text" maxlength="40"
+							autocomplete="off" placeholder="Como te conoce el banquero" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="lock-code">Código de vinculación</label>
+						<input class="form-input" id="lock-code" data-bind="lock-code" type="text" maxlength="9"
+							autocomplete="off" autocapitalize="characters" placeholder="Ej: KP-847293" />
+					</div>
+					<button class="btn btn-primary" data-action="link">Vincular</button>
+				</div>
+
+				<div class="lock-form" data-bind="lock-premium" hidden>
+					<p class="lock-note">
+						Collector funciona mientras tu banquero tenga el plan Premium activo. Si ya lo renovó, comprueba de nuevo.
+					</p>
+					<button class="btn btn-primary" data-action="check-premium">Comprobar de nuevo</button>
+					<button class="btn btn-danger" data-action="unlink">Desvincular este dispositivo</button>
+				</div>
+			</div>
+		</section>
+
+		<nav class="nav" data-bind="nav">
 			<div class="brand">
 				<img class="brand-logo" src="./assets/opengraph/icon-192.png" alt="" />
 				<span class="brand-name">Collector</span>
@@ -50,7 +82,7 @@
 			</button>
 		</nav>
 
-		<div class="app-shell">
+		<div class="app-shell" data-bind="shell">
 			<header class="top-bar">
 				<h1 class="view-title" data-bind="title">Lista</h1>
 				<span class="chip chip-offline" data-bind="offline" hidden>Sin conexión</span>
@@ -225,6 +257,7 @@
 
 		<div class="toast-container" data-bind="toasts"></div>
 
+		<script src="./js/push.js"></script>
 		<script src="./js/main.js"></script>
 	</body>
 </html>
