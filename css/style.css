@@ -922,7 +922,8 @@ input {
 	color: var(--ok);
 }
 
-.sync-card.is-pending .sync-info {
+.sync-card.is-pending .sync-info,
+.sync-card.is-review .sync-info {
 	color: var(--accent);
 }
 
