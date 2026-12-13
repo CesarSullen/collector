@@ -1,9 +1,10 @@
-const CACHE_NAME = "collector-v2.3.0";
+const CACHE_NAME = "collector-v2.4.0";
 const STATIC_ASSETS = [
 	"./",
 	"./index.html",
 	"./css/style.css",
 	"./js/main.js",
+	"./js/sw-update.js",
 	"./js/push.js",
 	"./manifest.json",
 	"./assets/opengraph/icon-192.png",
@@ -45,10 +46,29 @@ const STATIC_ASSETS = [
 	"./typography/Outfit-SemiBold.woff2",
 ];
 
+// Core files needed to render the app: if these fail, the install fails
+const CORE_ASSETS = STATIC_ASSETS.slice(0, 7);
+
 // Install
 self.addEventListener("install", (event) => {
-	self.skipWaiting();
-	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)));
+	event.waitUntil(
+		(async () => {
+			const cache = await caches.open(CACHE_NAME);
+			// Skip the HTTP cache so a new version never stores old files
+			const fresh = (url) => new Request(url, { cache: "reload" });
+			await cache.addAll(CORE_ASSETS.map(fresh));
+
+			// The rest is best effort, one missing file must not block the update
+			await Promise.allSettled(
+				STATIC_ASSETS.slice(CORE_ASSETS.length).map((url) => cache.add(fresh(url))),
+			);
+		})(),
+	);
+});
+
+// The page asks the waiting version to take over
+self.addEventListener("message", (event) => {
+	if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 // Activate
@@ -69,11 +89,13 @@ self.addEventListener("fetch", (event) => {
 
 	if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
+	// Read only from this version's cache, never from an older one
 	event.respondWith(
-		caches.match(event.request).then((cached) => {
+		caches.open(CACHE_NAME).then(async (cache) => {
+			const cached = await cache.match(event.request);
 			if (cached) return cached;
 			return fetch(event.request).catch(() => {
-				if (event.request.mode === "navigate") return caches.match("./index.html");
+				if (event.request.mode === "navigate") return cache.match("./index.html");
 				return Response.error();
 			});
 		}),
