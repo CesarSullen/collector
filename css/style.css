@@ -101,7 +101,6 @@ body {
 	body {
 		max-width: none;
 		display: flex;
-		justify-content: center;
 		align-items: flex-start;
 		padding: 0;
 		touch-action: auto;
@@ -122,8 +121,10 @@ input {
 }
 @media (min-width: 768px) {
 	.app-shell {
-		width: 600px;
-		flex: none;
+		flex: 1;
+		min-width: 0;
+		max-width: 600px;
+		margin-inline: auto;
 		min-height: 100dvh;
 		border-inline: 1px solid var(--border);
 		padding-inline: 1.5rem;
